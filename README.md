@@ -61,3 +61,14 @@ npm start
 潮声基于 Electron 和 Web Audio。AI 分轨使用 Demucs，九轨模式在六轨基础上通过 DrumSep 细分鼓组。从源码启动时，自动分轨需要额外配好 Python、Demucs、FFmpeg 及对应模型。已有的分轨引擎目录可用环境变量 `SOUNDSTAGE_ENGINE_ROOT` 指定。调试已有独立音轨、试听和界面时，可以直接启动桌面客户端。
 
 欢迎分享你听到的差异。如果遇到定位、分轨或歌词问题，反馈时可以附上设备类型、声场预设和出问题的时间点。
+
+## 下载安装包
+
+不想配置 Python / Demucs 环境的话，直接到 [Releases](../../releases) 下载 `Tide-Setup-x64.exe`，双击安装即可。安装包内置离线 CPU 分轨运行环境，支持 Windows 10+ x64。
+
+## 技术栈与许可
+
+Electron 45 · Web Audio API（PannerNode / HRTF）· Three.js · AI 分轨（Demucs + DrumSep）· Node.js 22+。
+
+本项目采用 [MIT](LICENSE) 许可；内置 Phosphor Icons 字体遵循其[原始许可](phosphor-license.txt)。QQ 音乐相关能力需使用你自己的账号与授权码，本项目不内置任何账号凭据或 Cookie。
+

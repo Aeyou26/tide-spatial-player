@@ -1,15 +1,15 @@
 {
-  "name": "music",
+  "name": "tide-spatial-player",
   "version": "1.0.0",
-  "description": "",
+  "description": "AI stem-based spatial audio player for headphones and stereo speakers",
   "scripts": {
     "start": "electron .",
     "dev:web": "node server.mjs",
     "build:desktop": "node build-desktop.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": ["electron", "web-audio", "spatial-audio", "demucs", "music-player", "HRTF"],
+  "author": "GuJR",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "three": "^0.187.0"
