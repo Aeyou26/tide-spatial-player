@@ -1,0 +1,184 @@
+body[data-theme=studio] {
+  --bg: #dcdceb;
+  --paper: #e6e6f1;
+  --side: #dcdceb;
+  --soft: #e8e8f3;
+  --hover: #d2d2e7;
+  --ink: #282a3a;
+  --muted: #575b70;
+  --line: #bec1d5;
+  --accent: #5d5f9c;
+  --accent-dark: #45477c;
+  --on-accent: #fff;
+  --select: #d6d5ee;
+  --bar-height: 57px;
+  --transport-height: 102px;
+}
+
+body[data-theme=studio] .appbar, body[data-theme=studio] .transport { background: var(--bg); }
+body[data-theme=studio] .appbar { padding-inline: 17px; }
+body[data-theme=studio] .brand-mark { background: transparent; }
+body[data-theme=studio] #libraryToggle { display: none; }
+body[data-theme=studio] .toolbar { padding-left: clamp(0px, 2.3vw, 35px); }
+body[data-theme=studio] .search { width: min(450px, 100%); border: 1px solid var(--line); }
+body[data-theme=studio] .workspace { grid-template-columns: clamp(168px, 13.78vw, 205px) minmax(0, 1fr); }
+body[data-theme=studio] .sidebar { padding: 24px 14px 17px; }
+body[data-theme=studio] .sidebar .side-heading { margin: 0; padding: 0 6px 0 0; border: 0; }
+body[data-theme=studio] .sidebar #toggleLists { min-height: 42px; border-radius: 8px; padding: 9px 12px; gap: 13px; font-size: 16px; }
+body[data-theme=studio] .sidebar #toggleLists i { display: inline; font-size: 18px; }
+body[data-theme=studio] .library-footer { margin-top: 0; padding-top: 0; border: 0; }
+body[data-theme=studio] .preferences-short { display: none; }
+body[data-theme=studio] .preferences-long { display: inline; }
+body[data-theme=studio] main { padding: 22px 11px 14px 14px; }
+body[data-theme=studio] .hero { margin: 0 0 17px 25px; gap: 28px; }
+body[data-theme=studio] .hero .cover { width: clamp(72px, 6.45vw, 96px); }
+body[data-theme=studio] .now-title h1 { font-size: clamp(26px, 2.2vw, 34px); }
+body[data-theme=studio] .now-title p { font-size: 17px; }
+body[data-theme=studio] .studio-title-short { display: none; }
+body[data-theme=studio] .studio-title-long { display: inline; }
+
+body[data-theme=studio] .studio {
+  color-scheme: dark;
+  --paper: #41434f;
+  --hover: #4a4d5d;
+  --ink: #f5f1ff;
+  --muted: #d6d3e1;
+  --line: #626473;
+  --accent: #b8adee;
+  --accent-dark: #eee6ff;
+  --on-accent: #242036;
+  --select: #7771a6;
+  --ring: #606373;
+  --ring-active: #bdace9;
+  --point-bg: #414651;
+  display: grid;
+  grid-template-columns: minmax(0, 34.5%) minmax(0, 1fr);
+  grid-template-areas: "bar bar" "stage mixer" "status status";
+  overflow: hidden;
+  border-radius: 14px;
+  background: #2e303a;
+  color: var(--ink);
+  padding-bottom: 6px;
+}
+body[data-theme=studio] .studio-bar {
+  grid-area: bar;
+  justify-content: flex-start;
+  min-height: 65px;
+  gap: 13px 24px;
+  padding: 11px clamp(13px, 1.65vw, 25px);
+  background: #373944;
+  border-bottom: 1px solid var(--line);
+}
+body[data-theme=studio] .studio-bar h2 { font-size: 24px; }
+body[data-theme=studio] .studio-actions button { width: clamp(59px, 5.5vw, 82px); height: 37px; font-size: 15px; }
+body[data-theme=studio] .studio-actions button[aria-pressed=true],
+body[data-theme=studio] #presetButtons button[aria-pressed=true] { border: 1px solid #aaa2da; color: white; }
+body[data-theme=studio] .song-model { padding-inline-start: 20px; border-left: 1px solid var(--line); gap: 10px; }
+body[data-theme=studio] .song-model select { width: clamp(118px, 13vw, 196px); font-size: 14px; }
+body[data-theme=studio] .studio-files { margin-inline-start: auto; }
+body[data-theme=studio] #stageHeading, body[data-theme=studio] #mixerHeading { display: block; font-size: 23px; color: #e3d9ff; min-height: 40px; }
+body[data-theme=studio] .studio-stage {
+  grid-area: stage;
+  min-width: 0;
+  padding: 16px clamp(13px, 1.52vw, 23px) 5px;
+  border-right: 1px solid var(--line);
+  margin-block: 8px 2px;
+}
+body[data-theme=studio] #stage {
+  --stage-horizontal-scale: .44;
+  --stage-vertical-scale: .435;
+  --stage-x-axis: #81859a57;
+  height: clamp(236px, 36.2vh, 383px);
+  background: transparent;
+  border-radius: 0;
+}
+body[data-theme=studio] #stage::before, body[data-theme=studio] #stage::after {
+  position: absolute; content: ""; background: var(--stage-x-axis); z-index: -1; top: 50%; left: 50%; transform: translate(-50%, -50%);
+}
+body[data-theme=studio] #stage::before { width: calc(var(--orbit-radius) * 2); height: 1px; }
+body[data-theme=studio] #stage::after { height: calc(var(--orbit-radius) * 2); width: 1px; }
+body[data-theme=studio] #stage > span { color: var(--ink); }
+body[data-theme=studio] #stage > i { width: 9px; height: 9px; background: #e3e0ee; box-shadow: 0 0 0 4px #e5e0ff29; }
+body[data-theme=studio] .point { border-color: color-mix(in srgb, var(--track) 60%, #4c4d5c); color: var(--ink); background: color-mix(in srgb, var(--track) 22%, #34343f); }
+body[data-theme=studio] .presets { margin: 14px 0 6px; }
+body[data-theme=studio] .preset-header { margin-bottom: 12px; }
+body[data-theme=studio] #presetTitle { font-size: 19px; }
+body[data-theme=studio] .preset-lock { color: var(--ink); }
+body[data-theme=studio] #presetButtons { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+body[data-theme=studio] #presetButtons button { min-height: 42px; }
+body[data-theme=studio] .studio-mixer { grid-area: mixer; min-width: 0; padding: 24px clamp(9px, 1.28vw, 20px) 0; }
+body[data-theme=studio] #tracks {
+  display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; grid-template-columns: none;
+  gap: 5px; margin: 6px 0 0; min-width: 0;
+}
+body[data-theme=studio] .track {
+  --fader-height: clamp(168px, 30.2vh, 320px);
+  display: grid; grid-template-areas: "name name" "scale fader" "mute mute" "solo solo";
+  grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 30px var(--fader-height) auto auto;
+  align-items: center;
+  gap: 4px;
+  padding: 6px max(3px, .44vw) 10px;
+  min-height: clamp(290px, 43.9vh, 465px);
+  border: 1px solid #565969;
+  border-radius: 7px;
+  background: #373945;
+}
+body[data-theme=studio] .track.is-selected { background: #3e4050; border-color: #8b839d; }
+body[data-theme=studio] .track strong { grid-area: name; font-size: clamp(12px, 1.18vw, 18px); text-align: center; }
+body[data-theme=studio] .track-label { display: inline; }
+body[data-theme=studio] .track-scale { grid-area: scale; display: block; height: 100%; width: 25px; position: relative; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; text-align: right; }
+body[data-theme=studio] .track-scale > span { position: absolute; right: 0; bottom: var(--tick); line-height: 1; transform: translateY(50%); white-space: nowrap; }
+body[data-theme=studio] .track-scale > span::after { content: " –"; }
+body[data-theme=studio] .track > input { grid-area: fader; writing-mode: vertical-lr; direction: rtl; width: 100%; height: 100%; accent-color: var(--track); }
+body[data-theme=studio] .track-mute { grid-area: mute; }
+body[data-theme=studio] .track-solo { grid-area: solo; }
+body[data-theme=studio] .track :is(.track-mute, .track-solo) { display: flex; justify-content: center; align-items: center; gap: 3px; min-width: 0; font-size: clamp(9px, .86vw, 13px); min-height: 30px; padding: 2px; margin-inline: 0; }
+body[data-theme=studio] .track :is(.track-orbit, .track-clarity) { display: none; }
+body[data-theme=studio] #selectedTrackControls {
+  display: flex; align-items: center; gap: 11px; border-top: 1px solid var(--line); padding: 21px 0 11px; margin-top: 31px;
+}
+body[data-theme=studio] #selectedTrackName { padding-inline: 7px 16px; margin-right: 8px; border-right: 1px solid var(--line); font-size: 20px; color: #e3d9ff; }
+body[data-theme=studio] #selectedTrackControls button { display: inline-flex; gap: 7px; align-items: center; min-height: 40px; padding-inline: 17px; }
+body[data-theme=studio] .mix-status { grid-area: status; padding: 8px 24px 1px; }
+
+body[data-theme=studio] .right-panel {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 0 auto;
+  width: min(348px, 92vw);
+  box-shadow: -10px 0 30px #292a4c40;
+}
+body[data-theme=studio].inspector-open .right-panel { display: flex; flex-direction: column; }
+body[data-theme=studio] #closeInspector { display: inline-grid; place-items: center; }
+body[data-theme=studio] #queuePanel { min-height: 0; overflow: auto; }
+body[data-theme=studio] .transport-center { display: grid; grid-template-columns: auto minmax(110px, 1fr); align-items: center; gap: 22px; }
+body[data-theme=studio] .transport-buttons { gap: 13px; }
+body[data-theme=studio] .transport-buttons .play { width: 51px; height: 51px; }
+body[data-theme=studio] .transport-settings { gap: 9px; }
+@media (min-width: 1280px) {
+  body[data-theme=studio] .transport { grid-template-columns: minmax(122px, 264px) minmax(290px, 1fr) auto; }
+}
+@media (max-width: 1180px) {
+  body[data-theme=studio] .track-scale { width: 19px; font-size: 8px; }
+  body[data-theme=studio] .track button i { font-size: 12px; }
+}
+@media (max-width: 980px) {
+  body[data-theme=studio] .studio { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "stage" "mixer" "status"; }
+  body[data-theme=studio] .studio-stage { border-right: 0; }
+  body[data-theme=studio] #tracks { grid-auto-columns: minmax(47px, 1fr); overflow-x: auto; padding-bottom: 4px; }
+  body[data-theme=studio] .studio-mixer { border-top: 1px solid var(--line); }
+  body[data-theme=studio] .transport-center { display: block; }
+}
+@media (max-width: 710px) {
+  body[data-theme=studio] #libraryToggle { display: inline-flex; }
+  body[data-theme=studio] .workspace { grid-template-columns: minmax(0, 1fr); }
+  body[data-theme=studio] .sidebar { display: none; position: absolute; z-index: 4; inset: 0 auto 0 0; width: min(220px, 70vw); box-shadow: 9px 0 29px #1716323c; }
+  body[data-theme=studio].library-open .sidebar { display: flex; }
+  body[data-theme=studio] .studio-bar { gap: 7px 10px; }
+  body[data-theme=studio] .studio-bar h2 { font-size: 19px; }
+  body[data-theme=studio] .song-model { padding-inline-start: 7px; }
+  body[data-theme=studio] .song-model span { display: none; }
+  body[data-theme=studio] .transport { padding-inline: 8px; }
+  body[data-theme=studio] .transport-buttons .play { width: 39px; height: 39px; }
+}

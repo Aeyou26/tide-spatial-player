@@ -1,0 +1,44 @@
+# 依赖与虚拟环境
+node_modules/
+.venv/
+.venv.tide-migrated/
+venv/
+__pycache__/
+*.pyc
+
+# 桌面打包产物（体积大，可自行构建；发行安装包放在 GitHub Release）
+desktop/
+dist/
+out/
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.blockmap
+
+# 本地存储与用户数据（可能含个人曲库/路径/登录态，绝不提交）
+tide-storage.json
+local-tracks.json
+资料库/
+浏览器缓存/
+音乐/
+分轨/
+已解密/
+临时/
+工具/
+*.db
+*.sqlite
+*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 环境变量与密钥
+.env
+.env.*
+*.key
+*.pem

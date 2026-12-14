@@ -1,0 +1,89 @@
+body.tide-native .appbar {
+  -webkit-app-region: drag;
+  app-region: drag;
+  user-select: none;
+}
+
+body.tide-native .appbar :is(.window-controls, button, input, select, .search, .theme-control) {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.window-controls {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+body.tide-native .appbar .window-controls button.window-control {
+  position: relative;
+  display: grid;
+  width: 24px;
+  height: 27px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--window-symbol);
+}
+
+.window-control::before {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--window-dot);
+  box-shadow: inset 0 0 0 1px #0002;
+  content: "";
+}
+
+#windowClose { --window-dot: #ff625b; --window-symbol: #4d100f; }
+#windowMinimize { --window-dot: #ffc040; --window-symbol: #502e00; }
+#windowMaximize { --window-dot: #31c94a; --window-symbol: #083817; }
+
+.window-control > :is(i, span) {
+  position: relative;
+  z-index: 1;
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0;
+}
+
+.window-controls:hover .window-control > :is(i, span),
+.window-control:focus-visible > :is(i, span) { opacity: 1; }
+
+.window-control:active::before { filter: brightness(.85); }
+
+#windowMaximize[data-maximized="true"] i::before {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border: 1px solid currentColor;
+  box-shadow: 2px -2px 0 -1px var(--window-dot), 2px -2px currentColor;
+  content: "";
+}
+
+@media (max-width: 740px) {
+  body.tide-native {
+    grid-template-rows: auto minmax(0, 1fr) var(--transport-height);
+  }
+
+  body.tide-native:is([data-theme="ocean"], [data-theme="studio"]) {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  body.tide-native[data-theme] .appbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand actions" "tools tools";
+    gap: 4px 8px;
+    min-height: 0;
+    padding: 4px 9px 5px;
+  }
+
+  body.tide-native .appbar-brand { grid-area: brand; gap: 5px; }
+  body.tide-native .appbar .toolbar { grid-area: tools; }
+  body.tide-native .appbar-actions { grid-area: actions; gap: 5px; }
+  body.tide-native .appbar :is(#pickFiles, #libraryToggle, .appbar-actions button) span { display: none; }
+}

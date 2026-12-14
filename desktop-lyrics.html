@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>潮声桌面歌词</title>
+  <link rel="stylesheet" href="/icons.css">
+  <link rel="stylesheet" href="/desktop-lyrics.css">
+  <script defer src="/desktop-lyrics.js"></script>
+</head>
+<body data-mode="bottom">
+  <main class="overlay" aria-label="桌面歌词">
+    <section id="lyric-lines" class="lyric-lines" aria-label="可拖动的歌词">
+      <p id="current" class="lyric-current">等待播放</p>
+    </section>
+    <div class="toolbar" role="group" aria-label="桌面歌词控制">
+      <button id="lock" type="button" aria-label="锁定桌面歌词" title="锁定后可在潮声主窗口解锁"><i class="ph ph-lock-key" aria-hidden="true"></i><span>锁定</span></button>
+      <label class="opacity-label" title="调节底板不透明度，0% 完全透明">
+        透明度
+        <input id="opacity" type="range" aria-label="歌词底板不透明度" min="0" max="80" value="0">
+      </label>
+      <button id="close" class="close-button" type="button" aria-label="关闭桌面歌词" title="关闭桌面歌词"><i class="ph ph-x" aria-hidden="true"></i></button>
+    </div>
+  </main>
+</body>
+</html>

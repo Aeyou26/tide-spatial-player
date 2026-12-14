@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮声 · 空间播放器</title>
+<link rel="stylesheet" href="/icons.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/theme-ocean.css">
+<link rel="stylesheet" href="/theme-studio.css">
+<link rel="stylesheet" href="/window-chrome.css">
+</head>
+<body data-theme="moon">
+<header class="appbar">
+  <div class="appbar-brand">
+    <div id="windowControls" class="window-controls" role="group" aria-label="窗口操作" hidden>
+      <button id="windowClose" class="window-control" type="button" aria-label="关闭窗口" title="关闭窗口"><i class="ph ph-x" aria-hidden="true"></i></button>
+      <button id="windowMinimize" class="window-control" type="button" aria-label="最小化窗口" title="最小化窗口"><span aria-hidden="true">−</span></button>
+      <button id="windowMaximize" class="window-control" type="button" aria-label="最大化窗口" title="最大化窗口"><i class="ph ph-plus" aria-hidden="true"></i></button>
+    </div>
+    <span class="brand-mark"><i class="ph ph-waves" aria-hidden="true"></i></span><strong>潮声</strong>
+    <button id="libraryToggle" aria-controls="librarySidebar" aria-expanded="false" title="资料库"><i class="ph ph-sidebar-simple" aria-hidden="true"></i><span>曲库</span></button>
+  </div>
+  <div class="toolbar">
+    <label class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input id="search" type="search" aria-label="搜索本地音乐" placeholder="搜索本地音乐"></label>
+    <button class="primary" id="pickFiles" title="导入音乐"><i class="ph ph-plus" aria-hidden="true"></i><span>导入音乐</span></button>
+    <input id="file" type="file" aria-label="导入本地音乐" accept="audio/*,.flac,.aiff,.alac,.mflac" multiple hidden>
+  </div>
+  <div class="appbar-actions">
+    <button id="studioToggle" aria-controls="studioPanel" aria-expanded="false" title="声场"><i class="ph ph-sliders" aria-hidden="true"></i><span>声场</span></button>
+    <label class="theme-control" title="切换主题"><i class="ph ph-palette" aria-hidden="true"></i><select id="themeChoice" aria-label="界面主题">
+      <option value="moon">月白声场</option><option value="ocean">深海唱片</option><option value="studio">岩灰调音台</option>
+    </select></label>
+    <button id="desktopLyricsToggle" aria-pressed="false" title="桌面歌词" hidden><i class="ph ph-monitor" aria-hidden="true"></i><span>桌面歌词</span></button>
+    <button id="desktopLyricsUnlock" title="解锁桌面歌词" hidden><i class="ph ph-lock-key-open" aria-hidden="true"></i><span>解锁歌词</span></button>
+  </div>
+</header>
+<div class="workspace">
+  <aside class="sidebar" id="librarySidebar" aria-label="资料库">
+    <nav class="library-nav">
+      <button id="showQueue" aria-current="page"><i class="ph ph-play-circle" aria-hidden="true"></i>正在播放</button>
+      <button id="showLocal"><i class="ph ph-music-notes" aria-hidden="true"></i>本地音乐</button>
+      <details id="qqLibrary" class="library-section">
+        <summary><i class="ph ph-folder-open" aria-hidden="true"></i>QQ 音乐</summary>
+        <button id="openQQ"><i class="ph ph-folder-open" aria-hidden="true"></i>QQ 下载目录</button>
+        <button id="shareQQ"><i class="ph ph-link-simple" aria-hidden="true"></i>导入公开歌单</button>
+        <button id="personalQQ"><i class="ph ph-playlist" aria-hidden="true"></i>我的 QQ 歌单</button>
+        <button id="accountQQ"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>QQ 音乐搜索</button>
+      </details>
+    </nav>
+    <div class="playlist-section">
+      <div class="side-heading">
+        <button id="toggleLists" type="button" aria-controls="lists" aria-expanded="true"><i class="ph ph-playlist" aria-hidden="true"></i>我的歌单</button>
+        <button id="saveList" title="把当前队列保存成歌单" aria-label="保存当前队列为歌单">＋</button>
+      </div>
+      <form id="listForm" hidden><input id="listName" placeholder="歌单名称" aria-label="歌单名称" maxlength="50" required><button>保存</button></form>
+      <nav id="lists" aria-label="我的歌单"></nav>
+    </div>
+    <div class="library-footer">
+      <button id="preferences" class="storage-button" aria-haspopup="dialog" aria-controls="preferencesDialog"><i class="ph ph-sliders" aria-hidden="true"></i><span class="preferences-short">设置</span><span class="preferences-long">播放与分轨设置</span></button>
+      <button id="storageSettings" class="storage-button" title="查看或更改音乐和分轨的保存位置"><i class="ph ph-folder-open" aria-hidden="true"></i>存储位置</button>
+    </div>
+  </aside>
+  <main>
+    <div class="hero">
+      <img class="cover" src="/tide-cover.png" alt="">
+      <div class="now-title"><h1 id="title">潮间带</h1><p id="mode">内置试听 · 分轨</p><p id="coverArtist" hidden></p><p class="mode-badge"><i class="ph ph-broadcast" aria-hidden="true"></i><span id="modeBadge">分轨</span></p></div>
+    </div>
+    <section aria-labelledby="studioTitle" class="studio" id="studioPanel">
+      <div class="studio-bar">
+        <h2 id="studioTitle"><span class="studio-title-short">声场</span><span class="studio-title-long">空间混音</span></h2>
+        <div class="studio-actions" role="group" aria-label="播放模式">
+          <button id="original">原曲</button>
+          <button id="showStems" aria-pressed="true">分轨</button>
+        </div>
+        <label class="song-model" for="songModel"><span>本曲模型</span>
+          <select id="songModel">
+            <option value="inherit">跟随全局</option>
+            <option value="htdemucs_6s">标准六轨</option>
+            <option value="htdemucs">快速四轨</option>
+          </select>
+        </label>
+        <div class="studio-files">
+          <button id="qqDownload" hidden>下载音质</button>
+          <button id="split">AI 分轨</button>
+          <button id="importStems"><i class="ph ph-download-simple" aria-hidden="true"></i>导入分轨</button>
+          <button id="closeStudio" title="关闭声场" aria-label="关闭声场"><i class="ph ph-x" aria-hidden="true"></i></button>
+          <input id="stemFiles" type="file" accept="audio/*,.flac,.aiff" multiple hidden>
+        </div>
+      </div>
+      <div class="studio-stage">
+        <h3 id="stageHeading">声场</h3>
+        <div id="stage" aria-label="声场定位图">
+          <span class="front">前</span><span class="left">左</span><span class="right">右</span><span class="back">后</span><i></i>
+          <p id="stageEmpty" hidden>选择 AI 分轨，或导入已有独立音轨。</p>
+        </div>
+        <section class="presets" aria-labelledby="presetTitle">
+          <div class="preset-header">
+            <h3 id="presetTitle">声场预设</h3>
+            <span class="preset-global">全局 <strong id="globalPresetLabel">录音室平衡</strong></span>
+            <label class="preset-lock" for="lockPreset" title="未锁定时使用全局混音，锁定后当前歌曲单独保存"><input id="lockPreset" type="checkbox"> 锁定本曲混音</label>
+          </div>
+          <div id="presetButtons" role="group" aria-labelledby="presetTitle"></div>
+        </section>
+      </div>
+      <div class="studio-mixer">
+        <h3 id="mixerHeading" hidden>音轨混音</h3>
+        <div id="trackSelector" role="group" aria-label="选择音轨"></div>
+        <div id="tracks" aria-label="音轨混音"></div>
+        <div id="selectedTrackControls" hidden>
+          <strong id="selectedTrackName"></strong>
+          <button id="selectedTrackOrbit" type="button"><i class="ph ph-broadcast" aria-hidden="true"></i>环绕</button>
+          <button id="selectedTrackClarity" type="button"><i class="ph ph-sparkle" aria-hidden="true"></i>增强</button>
+        </div>
+      </div>
+      <div class="mix-status">
+        <p id="notice" role="status"></p>
+        <p id="preloadStatus" class="quiet" aria-live="polite"></p>
+      </div>
+    </section>
+    <dialog id="preferencesDialog" aria-labelledby="preferencesTitle">
+      <form method="dialog">
+        <h2 id="preferencesTitle">播放与分轨设置</h2>
+        <label class="preference-toggle" for="autoDownload"><span>自动下载 QQ 音乐</span><input id="autoDownload" type="checkbox" checked></label>
+        <label class="preference-toggle" for="autoSplit"><span>自动分轨</span><input id="autoSplit" type="checkbox" checked></label>
+        <label class="preference-toggle" for="preferStems"><span>优先播放已保存分轨</span><input id="preferStems" type="checkbox" checked></label>
+        <label for="spatialMode">空间输出
+          <select id="spatialMode">
+            <option value="headphones">耳机 · HRTF 双耳定位</option>
+            <option value="speakers">音箱 · 立体声</option>
+          </select>
+        </label>
+        <details class="calibration">
+          <summary>声道校准</summary>
+          <button id="testLeft" type="button">试听左声道</button>
+          <button id="testRight" type="button">试听右声道</button>
+          <button id="swapOutput" type="button" aria-pressed="true">交换左右输出</button>
+        </details>
+        <label class="preference-toggle" for="quality"><span>默认分轨模型</span>
+          <select id="quality">
+            <option value="htdemucs_9">进阶九轨 · 鼓组细分</option>
+            <option value="htdemucs_6s">标准六轨</option>
+            <option value="htdemucs">快速四轨</option>
+          </select>
+        </label>
+        <button id="desktopLyricsSettings" type="button" hidden><i class="ph ph-monitor" aria-hidden="true"></i> 桌面歌词设置</button>
+        <button class="primary" id="closePreferences">完成</button>
+      </form>
+    </dialog>
+    <dialog id="desktopLyricsDialog" aria-labelledby="desktopLyricsTitle">
+      <form method="dialog">
+        <h2 id="desktopLyricsTitle">桌面歌词设置</h2>
+        <label>显示模式 <select id="desktopLyricsMode"><option value="bottom">底部居中</option><option value="side">侧边竖排</option></select></label>
+        <label id="desktopLyricsSideRow">贴边位置 <select id="desktopLyricsSide"><option value="left">左侧</option><option value="right">右侧</option></select></label>
+        <label>字号 <output id="desktopLyricsFontSizeOutput" for="desktopLyricsFontSize"></output><input id="desktopLyricsFontSize" type="range" min="18" max="56" step="1"></label>
+        <label>背景不透明度 <output id="desktopLyricsOpacityOutput" for="desktopLyricsOpacity"></output><input id="desktopLyricsOpacity" type="range" min="0" max="80" step="1"></label>
+        <button class="primary">完成</button>
+      </form>
+    </dialog>
+    <dialog id="downloadDialog" aria-labelledby="downloadTitle">
+      <form id="downloadForm">
+        <h2 id="downloadTitle">下载音质</h2>
+        <label>可用音质<select id="downloadQuality" aria-label="下载音质" required></select></label>
+        <progress id="downloadProgress" hidden max="100"></progress>
+        <p id="downloadStatus" class="quiet" role="status"></p>
+        <div><button type="submit" id="downloadStart" class="primary" disabled>下载</button> <button type="button" id="downloadOfficial">在 QQ 音乐打开</button> <button type="button" id="downloadClose">关闭</button></div>
+      </form>
+    </dialog>
+    <dialog id="storageDialog" aria-labelledby="storageTitle">
+      <form method="dialog">
+        <h2 id="storageTitle">存储位置</h2>
+        <p id="storagePath"></p>
+        <p id="storageMusic" class="quiet"></p>
+        <p id="storageStatus" class="quiet" role="status"></p>
+        <div><button id="chooseStorage" type="button" class="primary">选择新位置</button> <button>关闭</button></div>
+      </form>
+    </dialog>
+    <dialog id="accountDialog" aria-labelledby="accountTitle">
+      <div class="account-top"><h2 id="accountTitle">QQ 音乐</h2><button id="closeAccount" aria-label="关闭 QQ 音乐">×</button></div>
+      <p class="quiet" id="accountStatus" role="status"></p>
+      <form id="accountForm">
+        <input id="accountKey" type="password" autocomplete="off" placeholder="qmk- 授权码" aria-label="QQ 音乐授权码" required>
+        <div><button type="submit" class="primary">保存授权码</button> <button id="getAccountKey" type="button">获取授权码</button></div>
+      </form>
+      <form id="qqSearchForm" hidden>
+        <div class="qq-search-row"><input id="qqSearch" placeholder="歌名、歌手、歌单" aria-label="QQ 音乐搜索关键词" required maxlength="100"><select id="qqKind" aria-label="搜索类型"><option value="song">歌曲</option><option value="playlist">歌单</option></select><button id="qqGo" class="primary">搜索</button></div>
+        <div id="qqResults"></div>
+        <div><button id="qqNext" type="button" hidden>更多结果</button> <button id="clearAccount" type="button">断开连接</button></div>
+      </form>
+    </dialog>
+    <dialog id="personalDialog" aria-labelledby="personalTitle">
+      <div class="account-top"><h2 id="personalTitle">我的 QQ 歌单</h2><button id="closePersonal" aria-label="关闭我的 QQ 歌单">×</button></div>
+      <p id="personalStatus" role="status" class="quiet">登录 QQ 音乐后，可以读取自建歌单、收藏歌单和「我喜欢」。</p>
+      <div class="personal-actions">
+        <button id="loginPersonal">打开 QQ 音乐登录</button>
+        <button id="readPersonal" class="primary">读取我的歌单</button>
+        <button id="importPersonal" hidden>全部导入</button>
+      </div>
+      <div id="personalResults"></div>
+    </dialog>
+    <dialog id="qqDialog" aria-labelledby="qqTitle">
+      <form id="qqForm">
+        <h2 id="qqTitle">导入 QQ 音乐公开歌单</h2>
+        <p class="quiet">粘贴分享链接或歌单编号。已导入的同名歌曲可直接播放。</p>
+        <input id="qqUrl" aria-label="QQ 音乐歌单链接或编号" maxlength="2048" required>
+        <p id="qqStatus" class="quiet" role="status"></p>
+        <div><button type="button" id="closeQQ">取消</button> <button class="primary" id="readQQ">导入</button></div>
+      </form>
+    </dialog>
+    <dialog id="motionDialog" aria-labelledby="motionTitle">
+      <form method="dialog">
+        <h2 id="motionTitle">动态环绕</h2>
+        <label>路径<select id="motionPath"><option value="off">固定</option><option value="circle">沿圆线环绕</option><option value="swing">左右摆动</option></select></label>
+        <label id="motionTiming">循环时长 <output id="motionSeconds"></output><input id="motionSpeed" type="range" min="2" max="30" step="1"></label>
+        <label id="motionRangeLabel">摆动范围 <output id="motionAmount"></output><input id="motionRange" type="range" min=".1" max="1" step=".05"></label>
+        <button class="primary">完成</button>
+      </form>
+    </dialog>
+    <dialog id="clarityDialog" aria-labelledby="clarityTitle">
+      <form method="dialog">
+        <h2 id="clarityTitle">音质增强</h2>
+        <label>清晰度 <output id="clarityValue" for="clarityAmount"></output><input id="clarityAmount" type="range" min="0" max="100" step="1"></label>
+        <div class="dialog-actions"><button type="button" id="clarityOff">关闭增强</button><button class="primary">完成</button></div>
+      </form>
+    </dialog>
+  </main>
+  <aside class="right-panel" id="listeningPanel" aria-label="队列和歌词">
+    <div class="panel-tabs" role="group" aria-label="右侧面板">
+      <button id="lyricsTab" aria-pressed="false">歌词</button>
+      <button id="queueTab" aria-pressed="true">队列</button>
+      <button id="closeInspector" title="关闭面板" aria-label="关闭面板"><i class="ph ph-x" aria-hidden="true"></i></button>
+    </div>
+    <section id="queuePanel">
+      <div class="queue-head"><h2 id="queueTitle">播放队列</h2><span id="queueCount"></span></div>
+      <ol id="queueList" aria-label="曲目"></ol>
+      <p id="queueHelp" class="quiet">导入音乐后，可拖动队列调整播放顺序。</p>
+    </section>
+    <section id="lyricsPanel" hidden>
+      <h2>同步歌词</h2>
+      <p id="lyricStatus" class="quiet" role="status"></p>
+      <div id="lyricList" aria-label="歌词"></div>
+      <div class="lyric-actions">
+        <form id="lyricSearchForm" role="search">
+          <button id="lyricsSearch" type="submit" title="搜索歌词" aria-label="搜索歌词"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></button>
+          <input id="lyricQuery" aria-label="歌词搜索关键词" placeholder="搜索歌词">
+        </form>
+        <label class="file-button"><i class="ph ph-download-simple" aria-hidden="true"></i>导入歌词<input id="lyricsFile" type="file" aria-label="导入歌词" accept=".lrc,.txt"></label>
+      </div>
+    </section>
+  </aside>
+</div>
+<footer class="transport">
+  <div class="playing"><img class="mini-cover" src="/tide-cover.png" alt=""><span><strong id="transportTitle">潮间带</strong><small id="transportDetail">内置试听</small></span></div>
+  <div class="transport-center">
+    <div class="transport-buttons"><button id="prev" aria-label="上一首" title="上一首"><i class="ph ph-skip-back" aria-hidden="true"></i></button><button id="play" class="play" aria-label="播放"><i class="ph ph-play" aria-hidden="true"></i></button><button id="next" aria-label="下一首" title="下一首"><i class="ph ph-skip-forward" aria-hidden="true"></i></button></div>
+    <div class="timeline"><span id="time">0:00</span><input id="seek" aria-label="播放进度" type="range" min="0" max="1" step=".01" value="0"><span id="totalTime">0:00</span></div>
+  </div>
+  <div class="transport-settings">
+    <select id="order" aria-label="播放顺序"><option value="sequence">顺序播放</option><option value="repeat-all">列表循环</option><option value="repeat-one">单曲循环</option><option value="shuffle">随机播放</option></select>
+    <label class="volume"><i class="ph ph-speaker-high" aria-hidden="true"></i><input id="volume" aria-label="主音量" type="range" min="0" max="1" step=".01" value=".65"></label>
+    <div class="transport-panel-actions" role="group" aria-label="播放附加面板">
+      <button id="transportLyrics" title="歌词" aria-controls="listeningPanel" aria-pressed="false"><i class="ph ph-microphone-stage" aria-hidden="true"></i><span>歌词</span></button>
+      <button id="transportQueue" title="播放队列" aria-controls="listeningPanel" aria-pressed="false"><i class="ph ph-queue" aria-hidden="true"></i><span>队列</span></button>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/audio.js"></script>
+</body>
+</html>
+
+

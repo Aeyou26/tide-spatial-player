@@ -1,0 +1,33 @@
+/* Phosphor Icons 2.1.2, MIT. See phosphor-license.txt. */
+@font-face{font-family:Phosphor;src:url("/Phosphor.woff2") format("woff2");font-display:block}
+.ph{font-family:Phosphor!important;font-style:normal;font-weight:400;line-height:1;display:inline-block;speak:never;-webkit-font-smoothing:antialiased}
+.ph.ph-waves::before{content:"\e6de"}
+.ph.ph-sidebar-simple::before{content:"\ec24"}
+.ph.ph-magnifying-glass::before{content:"\e30c"}
+.ph.ph-plus::before{content:"\e3d4"}
+.ph.ph-palette::before{content:"\e6c8"}
+.ph.ph-monitor::before{content:"\e32e"}
+.ph.ph-lock-key-open::before{content:"\e300"}
+.ph.ph-lock-key::before{content:"\e2fe"}
+.ph.ph-play-circle::before{content:"\e3d2"}
+.ph.ph-music-notes::before{content:"\e340"}
+.ph.ph-folder-open::before{content:"\e256"}
+.ph.ph-link-simple::before{content:"\e2e6"}
+.ph.ph-playlist::before{content:"\e6aa"}
+.ph.ph-sliders::before{content:"\e432"}
+.ph.ph-hard-drives::before{content:"\e2a0"}
+.ph.ph-x::before{content:"\e4f6"}
+.ph.ph-skip-back::before{content:"\e5a4"}
+.ph.ph-skip-forward::before{content:"\e5a6"}
+.ph.ph-play::before{content:"\e3d0"}
+.ph.ph-pause::before{content:"\e39e"}
+.ph.ph-circle-notch::before{content:"\eb44"}
+.ph.ph-speaker-high::before{content:"\e44a"}
+.ph.ph-speaker-slash::before{content:"\e45a"}
+.ph.ph-headphones::before{content:"\e2a6"}
+.ph.ph-broadcast::before{content:"\e0f2"}
+.ph.ph-microphone-stage::before{content:"\e75c"}
+.ph.ph-queue::before{content:"\e6ac"}
+.ph.ph-download-simple::before{content:"\e20c"}
+.ph.ph-circles-three::before{content:"\e192"}
+.ph.ph-sparkle::before{content:"\e6a2"}

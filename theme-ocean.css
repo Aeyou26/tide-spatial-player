@@ -1,0 +1,191 @@
+body[data-theme=ocean] {
+  color-scheme: dark;
+  --bg: #111e28;
+  --paper: #192630;
+  --side: #14212c;
+  --soft: #192630;
+  --hover: #263440;
+  --ink: #f1f1ee;
+  --muted: #b5bec6;
+  --line: #3c4b56;
+  --accent: #dbb998;
+  --accent-dark: #f1cfaa;
+  --select: #423a33;
+  --on-accent: #17212a;
+  --point-bg: #202d37;
+  --ring: #485864;
+  --ring-active: #a7896d;
+  --ocean-serif: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  --bar-height: 64px;
+  --transport-height: clamp(91px, 12.85vh, 136px);
+}
+
+body[data-theme=ocean] .appbar { padding-inline: 23px; background: #111b24; }
+body[data-theme=ocean] .appbar-brand { gap: 14px; }
+body[data-theme=ocean] .brand-mark { color: var(--accent); background: transparent; }
+body[data-theme=ocean] #libraryToggle { margin-left: 5px; }
+body[data-theme=ocean] .toolbar { justify-content: flex-start; gap: 22px; }
+body[data-theme=ocean] .search { width: min(258px, 100%); border: 1px solid var(--line); }
+body[data-theme=ocean] .workspace { grid-template-columns: 32.75% 31.65% minmax(0, 1fr); }
+body[data-theme=ocean] main { display: contents; }
+body[data-theme=ocean] .hero {
+  grid-area: 1 / 1;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 0;
+  gap: 25px;
+  margin: 0;
+  padding: clamp(32px, 9.25vh, 98px) 24px 18px clamp(18px, 2.45vw, 37px);
+  overflow: auto;
+}
+body[data-theme=ocean] .cover { width: 100%; max-width: min(425px, 53vh); border-radius: 14px; border: 1px solid var(--line); }
+body[data-theme=ocean] .now-title h1 { font: 700 clamp(30px, 2.95vw, 44px)/1.2 var(--ocean-serif); letter-spacing: .02em; }
+body[data-theme=ocean] .now-title p { font-size: 20px; }
+body[data-theme=ocean] #mode { display: none; }
+body[data-theme=ocean] .mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 13px;
+  color: var(--muted);
+  background: var(--paper);
+  font-size: 16px !important;
+}
+body[data-theme=ocean] .mode-badge i { color: var(--accent); font-size: 18px; }
+body[data-theme=ocean] .sidebar {
+  display: none;
+  position: absolute;
+  z-index: 4;
+  inset: 0 auto 0 0;
+  width: min(245px, 70vw);
+  box-shadow: 9px 0 28px #080e1580;
+}
+body[data-theme=ocean].library-open .sidebar { display: flex; }
+body[data-theme=ocean] .right-panel {
+  grid-area: 1 / 2;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(32px, 9.15vh, 97px) clamp(17px, 1.8vw, 27px) clamp(18px, 3.3vh, 35px);
+  background: var(--bg);
+}
+body[data-theme=ocean] .panel-tabs { align-self: start; gap: 4px; padding: 0; margin-bottom: 21px; background: transparent; }
+body[data-theme=ocean] .panel-tabs button { flex: none; min-width: 81px; border: 1px solid var(--line); background: var(--paper); }
+body[data-theme=ocean] .panel-tabs button[aria-pressed=true] { border-color: transparent; background: var(--accent); }
+body[data-theme=ocean] #lyricsPanel h2, body[data-theme=ocean] #lyricStatus:empty { display: none; }
+body[data-theme=ocean] #queuePanel { min-height: 0; overflow: auto; }
+body[data-theme=ocean] #lyricStatus { min-height: 14px; }
+body[data-theme=ocean] #lyricList { margin: 16px 0 13px; }
+body[data-theme=ocean] #lyricList .lyric-line { padding: 13px 11px; font-size: clamp(18px, 2.2vw, 33px); }
+body[data-theme=ocean] #lyricList .lyric-line[aria-current=true] {
+  padding-inline-start: 17px;
+  border-radius: 5px;
+  box-shadow: inset 4px 0 var(--accent);
+  font-family: var(--ocean-serif);
+  font-size: clamp(23px, 2.8vw, 42px);
+}
+body[data-theme=ocean] #lyricList button:hover { background: var(--paper); }
+body[data-theme=ocean] .lyric-actions .file-button { background: var(--paper); }
+
+body[data-theme=ocean] .studio {
+  grid-area: 1 / 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  min-height: 0;
+  align-content: start;
+  overflow: auto;
+  scrollbar-width: thin;
+  border-left: 1px solid var(--line);
+  padding: 18px clamp(14px, 2.3vw, 38px) 13px clamp(14px, 2.5vw, 39px);
+}
+body[data-theme=ocean] .studio-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 15px; justify-items: start; }
+body[data-theme=ocean] #studioTitle { grid-column: 1 / -1; font-size: 25px; }
+body[data-theme=ocean] .studio-actions { grid-column: 1 / -1; gap: 4px; }
+body[data-theme=ocean] .studio-actions button { min-width: 70px; min-height: 32px; margin: 0; border-radius: 8px; font-size: 14px; }
+body[data-theme=ocean] .studio-actions button[aria-pressed=true], body[data-theme=ocean] #trackSelector button[aria-pressed=true] {
+  color: var(--on-accent); background: var(--accent); border-color: transparent;
+}
+body[data-theme=ocean] .song-model { width: 100%; }
+body[data-theme=ocean] .song-model span { display: none; }
+body[data-theme=ocean] .song-model select { width: 100%; font-size: 14px; }
+body[data-theme=ocean] .studio-stage { display: contents; }
+body[data-theme=ocean] #stage {
+  --stage-vertical-scale: .415;
+  --stage-x-axis: #647c8d50;
+  grid-row: 2;
+  height: clamp(226px, 27.7vh, 293px);
+  margin: 7px 0;
+  border-radius: 0;
+  background: transparent;
+}
+body[data-theme=ocean] #stage::before, body[data-theme=ocean] #stage::after {
+  position: absolute; content: ""; background: var(--stage-x-axis); z-index: -1; top: 50%; left: 50%; transform: translate(-50%, -50%);
+}
+body[data-theme=ocean] #stage::before { width: calc(var(--orbit-radius) * 2); height: 1px; }
+body[data-theme=ocean] #stage::after { height: calc(var(--orbit-radius) * 2); width: 1px; }
+body[data-theme=ocean] #stage > i { width: 12px; height: 12px; background: #aabcc8; }
+body[data-theme=ocean] #stage > span { color: var(--ink); }
+body[data-theme=ocean] #stage .point.is-selected { background: var(--accent); border-color: transparent; color: var(--on-accent); box-shadow: none; }
+body[data-theme=ocean] .studio-mixer { display: contents; }
+body[data-theme=ocean] #trackSelector {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px 9px; grid-row: 3;
+}
+body[data-theme=ocean] #trackSelector:empty, body[data-theme=ocean] #tracks:empty { display: none; }
+body[data-theme=ocean] #trackSelector button { min-width: 0; min-height: 32px; padding: 4px; }
+body[data-theme=ocean] #tracks { grid-row: 4; display: block; margin: 12px 0 0; }
+body[data-theme=ocean] .track { display: none; }
+body[data-theme=ocean] .track.is-selected {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 9px; row-gap: 12px; padding: 0; border: 0;
+}
+body[data-theme=ocean] .track strong { font-size: 14px; white-space: nowrap; font-weight: 500; }
+body[data-theme=ocean] .track strong::after { content: "音量"; }
+body[data-theme=ocean] .track > input { grid-column: 2 / -1; }
+body[data-theme=ocean] .track > button { min-height: 32px; font-size: 14px; padding-inline: 3px; min-width: 0; }
+body[data-theme=ocean] .track > button i { display: none; }
+body[data-theme=ocean] .presets { grid-row: 5; margin: 18px 0 0; padding-top: 19px; border-top: 1px solid var(--line); }
+body[data-theme=ocean] .preset-header { margin-bottom: 10px; }
+body[data-theme=ocean] #presetTitle { font-size: 17px; }
+body[data-theme=ocean] .preset-lock { font-size: 13px; }
+body[data-theme=ocean] #presetButtons { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px 9px; }
+body[data-theme=ocean] #presetButtons button[aria-pressed=true] { border: 1px solid #b69476; }
+body[data-theme=ocean] .mix-status { grid-row: 6; }
+body[data-theme=ocean] .transport { background: var(--bg); padding-inline: clamp(17px, 2.2vw, 34px); }
+body[data-theme=ocean] .transport .mini-cover { width: clamp(54px, 5.3vw, 79px); height: auto; aspect-ratio: 1; }
+body[data-theme=ocean] .transport .play { width: 53px; height: 53px; }
+@media (min-width: 1150px) {
+  body[data-theme=ocean] .transport { grid-template-columns: minmax(170px, 318px) minmax(230px, 1fr) auto; }
+  body[data-theme=ocean] .transport-buttons { margin-inline-start: 55px; }
+  body[data-theme=ocean] .transport-settings { width: clamp(365px, 29.1vw, 432px); justify-content: space-between; }
+}
+@media (max-height: 960px) {
+  body[data-theme=ocean] .studio { padding-top: 12px; }
+  body[data-theme=ocean] #stage { height: clamp(200px, 26vh, 260px); }
+  body[data-theme=ocean] .presets { margin-top: 11px; padding-top: 8px; }
+  body[data-theme=ocean] :is(#trackSelector, #presetButtons) button, body[data-theme=ocean] .track > button { min-height: 28px; padding-block: 3px; }
+}
+@media (max-width: 980px) {
+  body[data-theme=ocean] .workspace { grid-template-columns: 46% minmax(0, 1fr); }
+  body[data-theme=ocean] .studio {
+    display: none;
+    position: absolute;
+    z-index: 3;
+    inset: 0 0 0 auto;
+    width: min(425px, 92vw);
+    background: var(--bg);
+    box-shadow: -12px 0 30px #090e15aa;
+  }
+  body[data-theme=ocean].inspector-open .studio { display: grid; }
+  body[data-theme=ocean] .right-panel { padding-block: clamp(18px, 5vh, 50px) 16px; }
+  body[data-theme=ocean] .hero { padding-top: clamp(18px, 5vh, 50px); }
+  body[data-theme=ocean] .toolbar { gap: 8px; }
+  body[data-theme=ocean] .appbar { padding-inline: 10px; }
+}
+@media (max-width: 580px) {
+  body[data-theme=ocean] .lyric-actions { flex-wrap: wrap; gap: 5px; }
+  body[data-theme=ocean] .transport .play { width: 39px; height: 39px; }
+  body[data-theme=ocean] .transport { padding-inline: 8px; }
+}
